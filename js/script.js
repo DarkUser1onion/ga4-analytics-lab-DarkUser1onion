@@ -1,47 +1,69 @@
-const form = document.querySelector('#contact-form');
+'use strict';
+
 const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw76q5WQFf6MmYHLSA9Na7WKRTygQ7K9d5DStw9zbSjB_WX7a4GaLfeeYc3WZClvjQr/exec';
 
 function makeRequestId() {
-  return 'REQ-' + crypto.randomUUID().toUpperCase();
+  if (window.crypto && crypto.randomUUID) {
+    return 'REQ-' + crypto.randomUUID().toUpperCase();
+  }
+  // запасной вариант, если crypto.randomUUID недоступен
+  const hex = () => Math.floor(Math.random() * 16).toString(16);
+  let uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.floor(Math.random() * 16);
+    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16).toUpperCase();
+  });
+  return 'REQ-' + uuid;
 }
 
-if (form) {
+const form = document.querySelector('#contact-form');
+const reqInput = document.querySelector('#request-id');
+const utmSourceInput = document.querySelector('#utm-source');
+const utmMediumInput = document.querySelector('#utm-medium');
+const utmCampaignInput = document.querySelector('#utm-campaign');
+
+function fillHiddenFields() {
   const params = new URLSearchParams(window.location.search);
-  const reqInput = document.querySelector('#request-id');
   if (reqInput) reqInput.value = makeRequestId();
+  if (utmSourceInput) utmSourceInput.value = params.get('utm_source') || '';
+  if (utmMediumInput) utmMediumInput.value = params.get('utm_medium') || '';
+  if (utmCampaignInput) utmCampaignInput.value = params.get('utm_campaign') || '';
+}
 
-  ['source', 'medium', 'campaign'].forEach((key) => {
-    const el = document.querySelector('#utm-' + key);
-    if (el) el.value = params.get('utm_' + key) || '';
-  });
+fillHiddenFields();
 
+if (form) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const statusEl = document.querySelector('#form-status');
     const formData = new FormData(form);
 
     try {
-      const response = await fetch(WEB_APP_URL, {
+      await fetch(WEB_APP_URL, {
         method: 'POST',
-        body: new URLSearchParams(formData)
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+        },
+        body: new URLSearchParams(formData).toString()
       });
-      const result = await response.json();
 
-      if (result.ok) {
-        statusEl.textContent = 'Готово! Заявка записана: ' + result.request_id;
+      statusEl.textContent = 'Готово! Учебная форма проверена.';
+      if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', {
-          lead_source: 'contact_form',
-          request_id: result.request_id
+          lead_source: 'contact_form'
         });
-        form.reset();
-        if (reqInput) reqInput.value = makeRequestId();
-      } else {
-        statusEl.textContent = 'Ошибка: ' + result.error;
-        gtag('event', 'form_error', { error: result.error });
       }
+
+      form.reset();
+      fillHiddenFields();
     } catch (err) {
       statusEl.textContent = 'Ошибка сети. Попробуйте ещё раз.';
-      gtag('event', 'form_error', { error: 'network' });
+      if (typeof gtag === 'function') {
+        gtag('event', 'form_error', {
+          error: 'network'
+        });
+      }
     }
   });
 }
