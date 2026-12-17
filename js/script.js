@@ -11,3 +11,14 @@ if (form) {
   });
 }
 
+const programCta = document.getElementById('program-cta');
+const programPreview = document.getElementById('program-preview');
+
+if (programCta) {
+  programCta.addEventListener('click', () => {
+    gtag('event', 'cta_click', {
+      button_id: 'program-cta'
+    });
+    if (programPreview) programPreview.hidden = false;
+  });
+}
