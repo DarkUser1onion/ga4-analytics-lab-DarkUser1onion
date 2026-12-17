@@ -17,8 +17,32 @@
 </head>
 <body>
   <header><a class="brand" href="index.html">GA4<span>LAB</span></a><nav aria-label="Основная навигация"><a href="index.html">Home</a><a href="about.html">About</a><a href="contacts.html" aria-current="page">Contacts</a></nav></header>
-  <main><p class="eyebrow">ОП.03 / ЛАБОРАТОРИЯ ВЕБ-АНАЛИТИКИ</p><h1>Давайте<br><em>оставаться на связи.</em></h1><p class="lead">Последняя остановка маршрута. Здесь можно проверить взаимодействие с учебной формой.</p><div class="contact-grid"><form id="contact-form"><label for="visitor-name">Как к вам обращаться</label><input id="visitor-name" name="name" autocomplete="off" placeholder="Учебный псевдоним" required maxlength="60"><label for="topic">Тема сообщения</label><select id="topic" name="topic"><option value="analytics">Веб-аналитика</option><option value="website">Публикация сайта</option><option value="other">Другая тема</option></select><button class="button" type="submit">Проверить форму <span>↗</span></button><p id="form-status" role="status"></p><small>Учебная форма: введённые данные не отправляются и не сохраняются.</small></form><aside><span class="tag">ВАШ МАРШРУТ</span><h2>Home → About<br>→ Contacts</h2><p>Все три страницы имеют собственный адрес. После установки тега их просмотры можно искать в отчётах.</p><a class="secondary" href="index.html">Начать маршрут заново →</a></aside></div></main>
+  <main><p class="eyebrow">ОП.03 / ЛАБОРАТОРИЯ ВЕБ-АНАЛИТИКИ</p><h1>Давайте<br><em>оставаться на связи.</em></h1><p class="lead">Последняя остановка маршрута. Здесь можно проверить взаимодействие с учебной формой.</p><div class="contact-grid">
+    <form id="contact-form">
+      <input type="hidden" id="request-id" name="request_id">
+      <input type="hidden" id="utm-source" name="utm_source">
+      <input type="hidden" id="utm-medium" name="utm_medium">
+      <input type="hidden" id="utm-campaign" name="utm_campaign">
+
+      <label for="visitor-name">Как к вам обращаться</label>
+      <input id="visitor-name" name="name" autocomplete="off" placeholder="Учебный псевдоним" required maxlength="60">
+
+      <label for="visitor-email">Email</label>
+      <input id="visitor-email" name="email" type="email" placeholder="student@example.com" required maxlength="100">
+
+      <label for="direction">Направление</label>
+      <select id="direction" name="direction" required>
+        <option value="frontend">Frontend</option>
+        <option value="backend">Backend</option>
+        <option value="data">Data</option>
+      </select>
+
+      <button class="button" type="submit">Проверить форму <span>↗</span></button>
+      <p id="form-status" role="status"></p>
+      <small>Учебная форма: отправляется в учебную Google Таблицу.</small>
+    </form>
+    <aside><span class="tag">ВАШ МАРШРУТ</span><h2>Home → About<br>→ Contacts</h2><p>Все три страницы имеют собственный адрес. После установки тега их просмотры можно искать в отчётах.</p><a class="secondary" href="index.html">Начать маршрут заново →</a></aside>
+  </div></main>
   <footer><span>GA4 Lab · Учебный сайт</span><span>HTML / CSS / JavaScript</span></footer>
 </body>
 </html>
-
